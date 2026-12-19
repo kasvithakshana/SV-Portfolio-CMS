@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f4f3">
+  <title>SV Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f4f3;
+      --ink: #1d1d1d;
+      --muted: #777;
+      --line: #d2d2cf;
+      --card: #eaeae7;
+      --font: "Inter Tight", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 300 17px/1.6 var(--font); }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .nav {
+      position: sticky; top: 0; z-index: 10; display: flex; align-items: center;
+      gap: 28px; padding: 18px 7vw; background: rgba(244,244,243,.92);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .logo { font-family:'Inter Tight', sans-serif font-size: 16px; font-weight: 700; margin-right: auto; letter-spacing: -0.05px; }
+    .nav a:not(.logo) { font-size: 14px; }
+    .nav a:not(.logo):hover, .social-link:hover { opacity: .55; }
+    .hero { min-height: 86vh; padding: 10vh 7vw 8vh; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+    .eyebrow { color: var(--muted); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+    .hero-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .75fr); align-items: center; gap: clamp(36px, 6vw, 100px); width: 100%; margin-top: 18px; }
+    .hero-copy { min-width: 0; }
+    h1 { font-size: clamp(58px, 8.5vw, 124px); line-height: .92; letter-spacing: -.065em; font-weight: 300; margin: 24px 0 30px; max-width: 850px; }
+    .hero-copy p { max-width: 480px; margin: 0; font-size: clamp(18px, 2.3vw, 25px); }
+    .hero-photo { width: 100%; max-width: 420px; height: min(570px, 62vh); min-height: 360px; object-fit: cover; object-position: center 18%; filter: grayscale(100%); border-radius: 3px; display: none; justify-self: end; box-shadow: 0 18px 55px rgba(0,0,0,.18); }
+    .section { padding: 95px 7vw; border-top: 1px solid var(--line); }
+    .section-inner { max-width: 1120px; margin: auto; }
+    .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 42px; }
+    h2 { font-size: clamp(42px, 7vw, 78px); line-height: .95; letter-spacing: -.06em; font-weight: 300; margin: 0; }
+    .section-number { color: var(--muted); font-size: 13px; }
+    .about-grid { display: block; max-width: 850px; }\n    .about-content { min-width: 0; }
+    .about-text { max-width: 700px; font-size: clamp(21px, 3vw, 30px); line-height: 1.45; margin: 0; }
+    .about-meta { color: var(--muted); font-size: 14px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; }
+    .skill-item { padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 20px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px 24px; }
+    .project-card { min-width: 0; }
+    .project-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--card); filter: grayscale(100%); }
+    .project-placeholder { width: 100%; aspect-ratio: 16 / 10; display: grid; place-items: center; background: var(--card); color: var(--muted); font-size: 14px; }
+    .project-info { display: flex; justify-content: space-between; gap: 18px; padding-top: 14px; }
+    .project-info h3 { margin: 0 0 6px; font-size: 24px; font-weight: 400; }
+    .project-info p { margin: 0; color: var(--muted); max-width: 560px; }
+    .project-year { color: var(--muted); white-space: nowrap; font-size: 14px; }
+    .project-links { display: flex; gap: 18px; margin-top: 14px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+    .contact-title { font-size: clamp(42px, 8vw, 100px); line-height: .98; letter-spacing: -.065em; font-weight: 300; max-width: 900px; margin: 0 0 32px; }
+    .email-link { font-size: clamp(22px, 4vw, 42px); text-decoration: underline; text-underline-offset: 7px; overflow-wrap: anywhere; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 34px; }
+   .social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.social-link svg {
+    width: 27px;
+    height: 27px;
+    fill: currentColor;
+}
+
+.social-link:hover {
+    transform: translateY(-5px);
+    opacity: .6;
+} 
+    .empty { color: var(--muted); padding: 20px 0; }
+    footer { padding: 25px 7vw; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 20px; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #141414; --ink: #eee; --muted: #999; --line: #383838; --card: #222; }
+      .nav { background: rgba(20,20,20,.92); }
+    }
+    @media (max-width: 700px) {
+      .nav { gap: 15px; padding: 15px 5vw; flex-wrap: wrap; }
+      .nav a:not(.logo) { font-size: 12px; }
+      .hero { padding: 9vh 5vw 7vh; min-height: 75vh; }
+      .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(125px, .65fr); gap: 18px; margin-top: 12px; }
+      h1 { font-size: clamp(46px, 8vw, 76px); margin: 18px 0 22px; }
+      .hero-copy p { font-size: clamp(14px, 2.8vw, 18px); }
+      .hero-photo { width: 100%; height: clamp(190px, 42vw, 300px); min-height: 0; }
+      .section { padding: 70px 5vw; }
+      .about-grid { display: block; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 0 18px; }
+      .projects-grid { grid-template-columns: 1fr; gap: 32px; }
+      footer { padding: 22px 5vw; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    .social-footer {
+    background: #101a35;
+    padding: 55px 7vw;
+    text-align: center;
+    color: white;
+}
+
+.social-footer-inner {
+    max-width: 1120px;
+    margin: auto;
+}
+
+.social-footer h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    letter-spacing: 0.05px;
+}
+
+.social-footer .social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin-top: 0;
+}
+
+.social-footer .social-link {
+    color: white;
+}
+/* Hero falling animation */
+
+@keyframes dropDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-80px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero .eyebrow {
+    animation: dropDown 1s ease-out both;
+    animation-delay: 0.2s;
+}
+
+.hero .hero-copy {
+    animation: dropDown 1.5s ease-out both;
+    animation-delay: 0.5s;
+}
+
+.hero .hero-photo {
+    animation: dropDown 1.5s ease-out both;
+    animation-delay: 0.3s;
+}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo" href="#home">Vithakshana</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="eyebrow">Portfolio / 2026</div>
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <h1 id="heroName">Hello,<br>I’m Sakvithi.</h1>
+        <p id="heroRole">ICT Undergraduate · Web Developer</p>
+      </div>
+      <img id="heroPhoto" class="hero-photo" alt="Sakvithi Vithakshana profile photo">
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="about">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>About </h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-content">
+            <p class="about-text" id="aboutDescription">I'm Sakvithi Vithakshana, an ICT undergraduate interested in web development and modern technology. I enjoy creating clean, simple and user-friendly websites.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Skills</h2><span class="section-number">02 / WHAT I USE</span>
+        </div>
+        <div class="skills-grid" id="skillsList">
+          <p class="empty">Loading skills...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Projects</h2><span class="section-number">03 / SELECTED WORK</span>
+        </div>
+        <div class="projects-grid" id="projectsList">
+          <p class="empty">Loading projects...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Contact</h2><span class="section-number">04 / SAY HELLO</span>
+        </div>
+        <p class="contact-title">Have a project in mind?<br>Let's talk.</p>
+        <a class="email-link" id="contactEmail" href="mailto:vithakshana2005@gmail.com">vithakshana2005@gmail.com</a>
+        
+          <span class="empty">Social links will appear here.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+<section class="social-footer">
+
+    <div class="social-footer-inner">
+
+        <h2 id="socialFooterName">Sakvithi</h2>
+
+        <div class="social-links" id="socialLinks">
+            <!-- Social icons load from Supabase -->
+        </div>
+
+    </div>
+
+</section>
+  <footer>
+    <span id="footerName">© 2026 Sakvithi Vithakshana</span>
+    <span>Designed & built by me.</span>
+  </footer>
+
+  <!-- Supabase JS library and your existing project configuration -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/supabase.js"></script>
+  <script>
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll(".section, .section-heading, .about-text, .project-card").forEach(el => {
+      el.classList.add("reveal");
+      revealObserver.observe(el);
+    });
+
+    document.addEventListener("DOMContentLoaded", loadPortfolio);
+
+    async function loadPortfolio() {
+      const db = supabaseClient;
+      if (!db) {
+        console.error("Supabase client not found. Check js/supabase.js.");
+        showLoadError("Could not connect to the portfolio database.");
+        return;
+      }
+
+      try {
+        await loadProfile(db);
+        await loadSkills(db);
+        await loadProjects(db);
+        await loadSocialLinks(db);
+      } catch (error) {
+        console.error("Portfolio loading error:", error);
+        showLoadError("Some portfolio information could not be loaded. Check the browser console and Supabase permissions.");
+      }
+    }
+
+    function showLoadError(message) {
+      ["skillsList", "projectsList"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = `<p class="empty">${message}</p>`;
+      });
+    }
+
+    async function loadProfile(db) {
+      const { data, error } = await db
+        .from("profiles").select("*").order("id", { ascending: true }).limit(1);
+      if (error) throw error;
+
+      const profile = data && data[0];
+      if (!profile) return;
+
+      const name = profile.full_name || "Sakvithi Vithakshana";
+      const role = profile.role || "ICT Undergraduate";
+
+      document.title = `${name} — Portfolio`;
+      document.getElementById("heroName").innerHTML = `Hello,<br>I'm ${escapeHtml(name)}.`;
+      document.getElementById("heroRole").textContent = role;
+      document.getElementById("aboutDescription").textContent =
+        profile.description || "About information will be added soon.";
+      document.getElementById("footerName").textContent = `© ${new Date().getFullYear()} ${name}`;
+      document.getElementById("socialFooterName").textContent = name;
+      if (profile.profile_image) {
+        const heroPhoto = document.getElementById("heroPhoto");
+        if (heroPhoto) {
+          heroPhoto.src = profile.profile_image;
+          heroPhoto.style.display = "block";
+        }
+      }
+
+      if (profile.email) {
+        const email = document.getElementById("contactEmail");
+        email.textContent = profile.email;
+        email.href = `mailto:${profile.email}`;
+      }
+    }
+
+    async function loadSkills(db) {
+      const { data, error } = await db
+        .from("skills").select("*").order("created_at", { ascending: true });
+      if (error) throw error;
+
+      const list = document.getElementById("skillsList");
+      list.replaceChildren();
+
+      if (!data || data.length === 0) {
+        list.innerHTML = '<p class="empty">Skills will be added soon.</p>';
+        return;
+      }
+
+      data.forEach(skill => {
+        const item = document.createElement("div");
+        item.className = "skill-item";
+        item.textContent = skill.skill_name || "Skill";
+        list.appendChild(item);
+      });
+    }
+
+    async function loadProjects(db) {
+      const { data, error } = await db
+        .from("projects").select("*").order("created_at", { ascending: false });
+      if (error) throw error;
+
+      const list = document.getElementById("projectsList");
+      list.replaceChildren();
+
+      if (!data || data.length === 0) {
+        list.innerHTML = '<p class="empty">Projects will be added soon.</p>';
+        return;
+      }
+
+      data.forEach(project => {
+        const card = document.createElement("article");
+        card.className = "project-card";
+
+        if (project.image_url) {
+          const image = document.createElement("img");
+          image.className = "project-image";
+          image.src = project.image_url;
+          image.alt = project.title || "Project image";
+          image.loading = "lazy";
+          card.appendChild(image);
+        } else {
+          const placeholder = document.createElement("div");
+          placeholder.className = "project-placeholder";
+          placeholder.textContent = "Project";
+          card.appendChild(placeholder);
+        }
+
+        const info = document.createElement("div");
+        info.className = "project-info";
+
+        const text = document.createElement("div");
+        const title = document.createElement("h3");
+        title.textContent = project.title || "Untitled project";
+        const description = document.createElement("p");
+        description.textContent = project.description || "";
+        text.append(title, description);
+
+        const year = document.createElement("span");
+        year.className = "project-year";
+        year.textContent = project.year || "";
+
+        info.append(text, year);
+        card.appendChild(info);
+
+        const links = document.createElement("div");
+        links.className = "project-links";
+        addExternalLink(links, project.project_url, "Live Demo ↗");
+        addExternalLink(links, project.github_url, "GitHub ↗");
+        if (links.children.length) card.appendChild(links);
+
+        list.appendChild(card);
+        revealObserver.observe(card);
+      });
+    }
+
+    async function loadSocialLinks(db) {
+      const { data, error } = await db
+        .from("social_links").select("*").order("created_at", { ascending: true });
+      if (error) throw error;
+
+      const list = document.getElementById("socialLinks");
+      list.replaceChildren();
+
+      if (!data || data.length === 0) {
+        list.innerHTML = '<span class="empty">Social links will be added soon.</span>';
+        return;
+      }
+
+      data.forEach(item => {
+        if (!item.url) return;
+        const link = document.createElement("a");
+        link.className = "social-link";
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        const platform = item.platform.toLowerCase();
+
+if (platform === "github") {
+    link.innerHTML = `
+        <svg viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.76 2.1 3.3 1.6.1-.73.39-1.23.7-1.51-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.55.23 2.69.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/>
+        </svg>`;
+}
+
+else if (platform === "linkedin") {
+    link.innerHTML = `
+        <svg viewBox="0 0 24 24">
+            <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.44c.98 0 1.79-.77 1.79-1.73V1.73C24 .77 23.2 0 22.22 0Z"/>
+        </svg>`;
+}else if (platform === "instagram") {
+    link.innerHTML = `
+        <svg viewBox="0 0 24 24">
+            <path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 2.1a5.7 5.7 0 1 1 0 11.4 5.7 5.7 0 0 1 0-11.4Zm0 2.2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.9-3.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z"/>
+        </svg>`;
+}
+        list.appendChild(link);
+      });
+    }
+
+    function addExternalLink(container, url, label) {
+      if (!url) return;
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = label;
+      container.appendChild(link);
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SV Portfolio | Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            SV<span>.</span>
+            <small>PORTFOLIO CMS</small>
+        </div>
+
+        <div class="menu-title">MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <button class="menu-link active" data-section="overview">
+                ◫ <span>Overview</span>
+            </button>
+
+            <button class="menu-link" data-section="profile">
+                ◉ <span>My Profile</span>
+            </button>
+
+            <button class="menu-link" data-section="projects">
+                ▣ <span>Projects</span>
+            </button>
+
+            <button class="menu-link" data-section="skills">
+                ◈ <span>Skills</span>
+            </button>
+
+            <button class="menu-link" data-section="about">
+                ▤ <span>About Me</span>
+            </button>
+
+            <button class="menu-link" data-section="social">
+                ◎ <span>Social Links</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button class="logout-btn" id="logoutBtn">
+                ↪ Logout
+            </button>
+
+            <div class="sidebar-user">
+                <div class="avatar">SV</div>
+                <div>
+                    <strong>Sakvithi</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="top-label">ADMINISTRATION</p>
+                <h2 id="pageTitle">Dashboard Overview</h2>
+            </div>
+
+            <div class="top-right">
+                <span class="status-dot"></span>
+                <span>System Online</span>
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW -->
+
+        <section class="content-section active" id="overview">
+
+            <div class="welcome-box">
+
+                <div>
+                    <p class="welcome-small">WELCOME BACK 👋</p>
+
+                    <h1>Hello, Sakvithi!</h1>
+
+                    <p>Manage your portfolio from one place.</p>
+                </div>
+
+                <div class="welcome-icon">SV.</div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">▣</div>
+                    <p>Total Projects</p>
+                    <h2 id="totalProjects">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">◈</div>
+                    <p>Total Skills</p>
+                    <h2 id="totalSkills">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">◎</div>
+                    <p>Social Links</p>
+                    <h2 id="totalSocial">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>Quick Actions</h3>
+
+                <div class="quick-actions">
+
+                    <button onclick="showSection('profile')">
+                        Update Profile
+                    </button>
+
+                    <button onclick="showSection('projects')">
+                        Add Project
+                    </button>
+
+                    <button onclick="showSection('skills')">
+                        Add Skill
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE -->
+
+        <section class="content-section" id="profile">
+
+            <div class="panel">
+
+                <h3>Profile Management</h3>
+
+                <p class="panel-description">
+                    Manage your personal information and profile photo.
+                </p>
+
+                <form id="profileForm">
+
+                    <div class="profile-preview">
+
+                        <img id="profilePreview"
+                        src="https://placehold.co/150x150/242424/65d6a0?text=SV"
+                        alt="Profile">
+
+                        <div>
+                            <label for="profileImage">Profile Photo</label>
+
+                            <input type="file"
+                            id="profileImage"
+                            accept="image/jpeg,image/png,image/webp">
+
+                            <button type="button"
+                            class="danger-btn"
+                            id="removePhotoBtn">
+                                Remove Photo
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <label>Full Name</label>
+
+                    <input type="text"
+                    id="fullName"
+                    placeholder="Your full name"
+                    required>
+
+                    <label>Professional Role</label>
+
+                    <input type="text"
+                    id="role"
+                    placeholder="Web Developer">
+
+                    <label>Email Address</label>
+
+                    <input type="email"
+                    id="profileEmail"
+                    placeholder="your@email.com">
+
+                    <label>Short Description</label>
+
+                    <textarea id="profileDescription"
+                    rows="4"
+                    placeholder="Write something about yourself..."></textarea>
+
+                    <button type="submit" class="primary-btn">
+                        Save Profile
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS -->
+
+        <section class="content-section" id="projects">
+
+            <div class="panel">
+
+                <h3>Project Management</h3>
+
+                <form id="projectForm">
+
+                    <input type="hidden" id="projectId">
+
+                    <label>Project Name</label>
+
+                    <input type="text"
+                    id="projectTitle"
+                    placeholder="Project Name"
+                    required>
+
+                    <label>Project Description</label>
+
+                    <textarea id="projectDescription"
+                    rows="3"
+                    placeholder="Project description"></textarea>
+
+                    <label>Project Image</label>
+
+                    <input type="file"
+                    id="projectImage"
+                    accept="image/jpeg,image/png,image/webp">
+
+                    <label>Project URL</label>
+
+                    <input type="url"
+                    id="projectUrl"
+                    placeholder="https://example.com">
+
+                    <label>GitHub URL</label>
+
+                    <input type="url"
+                    id="githubUrl"
+                    placeholder="https://github.com/...">
+
+                    <label>Year</label>
+
+                    <input type="number"
+                    id="projectYear"
+                    placeholder="2026">
+
+                    <button type="submit" class="primary-btn">
+                        Save Project
+                    </button>
+
+                    <button type="button"
+                    class="secondary-btn"
+                    id="cancelProjectEdit"
+                    hidden>
+                        Cancel Edit
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>All Projects</h3>
+
+                <div id="projectList" class="data-list">
+                    Loading projects...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILLS -->
+
+        <section class="content-section" id="skills">
+
+            <div class="panel">
+
+                <h3>Skills Management</h3>
+
+                <form id="skillForm">
+
+                    <input type="hidden" id="skillId">
+
+                    <label>Skill Name</label>
+
+                    <input type="text"
+                    id="skillName"
+                    placeholder="HTML, CSS, JavaScript..."
+                    required>
+
+                    <label>Category</label>
+
+                    <input type="text"
+                    id="skillCategory"
+                    placeholder="Frontend / Backend / Tools">
+
+                    <button type="submit" class="primary-btn">
+                        Save Skill
+                    </button>
+
+                    <button type="button"
+                    class="secondary-btn"
+                    id="cancelSkillEdit"
+                    hidden>
+                        Cancel Edit
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>My Skills</h3>
+
+                <div id="skillList" class="data-list">
+                    Loading skills...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section class="content-section" id="about">
+
+            <div class="panel">
+
+                <h3>About Me</h3>
+
+                <p class="panel-description">
+                    Update your portfolio introduction.
+                </p>
+
+                <form id="aboutForm">
+
+                    <label>About Me Description</label>
+
+                    <textarea id="aboutDescription"
+                    rows="7"
+                    placeholder="Write about yourself..."></textarea>
+
+                    <button type="submit" class="primary-btn">
+                        Save About Information
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- SOCIAL LINKS -->
+
+        <section class="content-section" id="social">
+
+            <div class="panel">
+
+                <h3>Social Media Management</h3>
+
+                <form id="socialForm">
+
+                    <input type="hidden" id="socialId">
+
+                    <label>Platform</label>
+
+                    <select id="socialPlatform" required>
+                        <option value="">Select Platform</option>
+                        <option value="GitHub">GitHub</option>
+                        <option value="LinkedIn">LinkedIn</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label>Profile URL</label>
+
+                    <input type="url"
+                    id="socialUrl"
+                    placeholder="https://..."
+                    required>
+
+                    <button type="submit" class="primary-btn">
+                        Save Social Link
+                    </button>
+
+                    <button type="button"
+                    class="secondary-btn"
+                    id="cancelSocialEdit"
+                    hidden>
+                        Cancel Edit
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>My Social Links</h3>
+
+                <div id="socialList" class="data-list">
+                    Loading links...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            © 2026 Sakvithi Vithakshana. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="../js/supabase.js"></script>
+
+<script src="../js/dashboard.js"></script>
+
+</body>
+</html>
